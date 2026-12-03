@@ -1,24 +1,82 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>ECHO&MARK · 演出日历</title>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>01 / Timeline — ECHO&MARK</title>
 <style>
-:root{--paper:#F8F7F2;--oat:#EEECE3;--teal:#AFC2BE;--blue:#D5E0E4;--lilac:#D8D4DF;--red:#B98278;--ink:#625F59;--line:#dedbd2}
-*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font-family:"Noto Serif SC","Songti SC",serif}a{color:inherit;text-decoration:none}.wrap{max-width:960px;margin:auto;padding:34px 22px 70px}.back{font:13px Georgia,serif;letter-spacing:.08em;color:#888}.eyebrow{margin-top:54px;font:12px Georgia,serif;letter-spacing:.18em;color:#9a9991}.title{font-size:clamp(30px,6vw,48px);font-weight:400;letter-spacing:.08em;margin:12px 0 5px}.sub{font:italic 15px Georgia,serif;color:#999;margin:0 0 30px}.intro{font-size:14px;line-height:2;color:#89857e;border-left:2px solid var(--teal);padding-left:14px;margin-bottom:32px}.calendar{background:#fffdf9;border:1px solid var(--line);padding:clamp(16px,4vw,30px);box-shadow:0 10px 35px #625f5909}.calhead{display:flex;align-items:center;justify-content:space-between;margin-bottom:20px}.month{font-size:23px;letter-spacing:.08em}.nav{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 13px;cursor:pointer;font:18px Georgia}.week,.days{display:grid;grid-template-columns:repeat(7,1fr);text-align:center}.week div{font:11px Georgia,serif;color:#aaa;padding:10px 0;border-bottom:1px solid var(--line)}.day{min-height:88px;border-bottom:1px solid #eeece6;padding:10px 3px 7px;position:relative;cursor:pointer;font:14px Georgia,serif}.day.muted{color:#c9c5bd}.day .num{display:inline-flex;width:28px;height:28px;align-items:center;justify-content:center;border-radius:50%}.day.has-event .num{background:#e4ece9;color:#536c66}.day.milestone .num{background:#f1e3df;color:#955f56}.day.debut .num{background:#e9e6ee;color:#716b7d}.day.upcoming{outline:1px dashed #a9bdc7;outline-offset:-5px}.dots{display:flex;gap:4px;justify-content:center;margin-top:8px}.dot{width:6px;height:6px;border-radius:50%;background:var(--teal)}.dot.milestone{background:var(--red)}.dot.debut{background:#aaa2b8}.dot.upcoming{background:#9eb7c2}.tag{font:10px "Songti SC",serif;color:#89857e;margin-top:5px}.legend{display:flex;flex-wrap:wrap;gap:14px;margin:18px 0 0;font-size:12px;color:#8c8982}.legend span{display:flex;align-items:center;gap:6px}.swatch{width:8px;height:8px;border-radius:50%;display:inline-block}.detail{margin-top:22px;background:var(--oat);padding:20px 22px;min-height:110px}.detail h3{font-weight:400;font-size:18px;margin:0 0 12px}.detail p{font-size:13px;line-height:1.9;margin:4px 0}.empty{color:#969188}.foot{font:11px Georgia,serif;letter-spacing:.12em;text-align:center;margin-top:35px;color:#aaa}
-@media(max-width:560px){.day{min-height:68px;padding-top:8px}.tag{font-size:9px}.week div{font-size:10px}.calendar{padding:12px}}
+:root{--paper:#F8F7F2;--cream:#EEECE3;--green:#AFC2BE;--blue:#D5E0E4;--purple:#D8D4DF;--red:#B98278;--ink:#625F59;--muted:#99968e;--line:#e5e1d8}
+*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--ink);font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.8}a{color:inherit;text-decoration:none}
+header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.logo{font-size:21px;letter-spacing:3px}header a:last-child{font-size:13px;color:#8c8a82}
+main{max-width:1050px;margin:auto;padding:55px 24px 80px}.eyebrow{font-size:11px;letter-spacing:4px;color:#a4a197}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:8px 0 25px}.heading h1{font-size:clamp(30px,5vw,43px);font-weight:normal;letter-spacing:3px}.heading p{font-size:13px;color:var(--muted)}
+.stats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 25px}.stat{background:rgba(255,255,255,.55);border:1px solid var(--line);padding:11px 17px;min-width:145px}.stat b{display:block;font-size:21px;font-weight:normal}.stat span{font-size:11px;letter-spacing:1px;color:var(--muted)}
+.special{padding:16px 19px;margin:0 0 24px;background:#edf1f2;border:1px solid #d5e0e4}.special .kicker{font-size:10px;letter-spacing:2px;color:#7f969d}.special h2{font-size:18px;font-weight:normal;margin:3px 0}.special p{font-size:12px;color:#77766f}
+.calendar{background:rgba(255,255,255,.5);border:1px solid var(--line);padding:25px 28px 28px}.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.month-label{font-size:22px;letter-spacing:2px}.month-label small{font-size:12px;color:var(--muted);letter-spacing:1px;margin-left:8px}.controls{display:flex;gap:8px}.controls button{width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}.controls button:hover{background:var(--cream)}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.weekdays div{font-size:11px;color:#aaa69d;padding:8px 0;border-bottom:1px solid var(--line)}.day{min-height:83px;border-bottom:1px solid #eeece5;position:relative;padding:9px 3px 5px;cursor:default}.day .num{display:inline-flex;width:29px;height:29px;align-items:center;justify-content:center;border-radius:50%;font-size:13px}.day.empty{pointer-events:none}.day.has-event{cursor:pointer}.day.has-event:hover{background:#f2f3ef}.day.selected{background:#f0f2ef}.day.selected .num{background:var(--ink);color:white}.dots{display:flex;justify-content:center;gap:4px;margin-top:6px;flex-wrap:wrap}.dot{width:6px;height:6px;border-radius:50%;display:inline-block}.dot.regular{background:var(--green)}.dot.milestone{background:var(--red)}.dot.debut{background:var(--purple)}.dot.upcoming{background:var(--blue);outline:1px solid #9eafb2}.day .tag{display:block;font-size:9px;color:#9b968d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
+.legend{display:flex;gap:15px;flex-wrap:wrap;padding:17px 2px 0;font-size:11px;color:#918e86}.legend span{display:flex;align-items:center;gap:6px}.detail{margin-top:22px;padding:23px 25px;background:#f0f2ef;border:1px solid #e0e5e1;min-height:130px}.detail-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.detail h2{font-size:20px;font-weight:normal}.detail .date{font-size:11px;color:#929087;letter-spacing:2px}.detail p{font-size:13px;color:#77766f;margin-top:8px}.badge{display:inline-block;font-size:10px;letter-spacing:1px;padding:3px 9px;margin:8px 5px 0 0;background:#e2e9e6;color:#687b75}.badge.debut{background:#e9e6ed;color:#777083}.badge.milestone{background:#f0e4e0;color:#a36f66}.badge.upcoming{background:#e3ecef;color:#6d858c}.badge.special{background:#dce8eb;color:#637f88}.empty-note{color:#aaa69d;font-size:13px;padding-top:9px}.footnote{font-size:11px;color:#aaa69d;margin-top:20px;text-align:center}
+@media(max-width:620px){header{padding:18px 5%}main{padding:38px 13px 60px}.calendar{padding:15px 10px 18px}.day{min-height:66px;padding-top:7px}.day .num{width:26px;height:26px}.day .tag{font-size:8px}.heading{display:block}.heading p{margin-top:5px}.detail{padding:18px}.stat{min-width:125px}}
 </style></head>
-<body><main class="wrap"><a class="back" href="index.html">← BACK TO ARCHIVE</a><div class="eyebrow">01 / TIMELINE</div><h1 class="title">演出日历</h1><p class="sub">Every date holds a memory.</p><div class="intro">只收录张泽与毛二共同出演的场次。点击有标记的日期，查看当日演出记录。</div>
-<section class="calendar"><div class="calhead"><button class="nav" id="prev" aria-label="上个月">‹</button><div class="month" id="month"></div><button class="nav" id="next" aria-label="下个月">›</button></div><div class="week"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div><div class="days" id="days"></div><div class="legend"><span><i class="swatch" style="background:var(--teal)"></i>共同出演</span><span><i class="swatch" style="background:var(--red)"></i>整数场纪念</span><span><i class="swatch" style="background:#aaa2b8"></i>新搭首演</span><span><i class="swatch" style="background:#9eb7c2"></i>待演出</span></div></section>
-<section class="detail" id="detail"><h3>选择一个日期</h3><p class="empty">有演出记录的日期会以颜色标出。</p></section><div class="foot">ECHO & MARK · ZHANG ZE × MAO ER</div></main>
+<body>
+<header><a class="logo" href="index.html">ECHO&MARK</a><a href="index.html">← 返回档案馆首页</a></header>
+<main>
+<div class="eyebrow">01 / TIMELINE</div><div class="heading"><h1>共同出演日历</h1><p>Every date holds a memory.</p></div>
+<div class="stats">
+ <div class="stat"><b id="completedCount">37</b><span>已完成共演场次</span></div>
+ <div class="stat"><b id="upcomingCount">3</b><span>未来排期</span></div>
+ <div class="stat"><b id="totalCount">40</b><span>正式共演记录</span></div>
+</div>
+<section class="calendar" aria-label="演出日历"><div class="cal-head"><div class="month-label" id="monthLabel"></div><div class="controls"><button id="prev" aria-label="上个月">‹</button><button id="next" aria-label="下个月">›</button></div></div><div class="weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div><div class="days" id="days"></div>
+<div class="legend"><span><i class="dot regular"></i>共同出演</span><span><i class="dot debut"></i>一搭/二搭/三搭首演</span><span><i class="dot milestone"></i>整数场纪念</span><span><i class="dot upcoming"></i>待演出</span></div></section>
+<section class="detail" id="detail" aria-live="polite"><div class="detail-top"><div><div class="date">SELECT A DATE</div><h2>选择日历中有标记的日期</h2></div></div><p>点击有演出标记的日期，查看时间、剧目、剧场、主要卡司与备注。</p></section>
+<p class="footnote">正式共演场次只统计张泽与毛二共同出演的剧目场次。</p>
+</main>
 <script>
-const records={
- '2026-08-22':[{title:'《兰陵鬼面异闻录》',place:'剧院信息待补充',kind:'debut',label:'三搭首演',status:'已完成'}],
- '2026-12-04':[{title:'《锦衣卫》',place:'南京 · 保利大剧院',kind:'upcoming',label:'待演出',status:'即将演出'}]
-};
-let shown=new Date(2026,11,1);const daysEl=document.getElementById('days');const monthEl=document.getElementById('month');const detail=document.getElementById('detail');
-const pad=n=>String(n).padStart(2,'0');const key=(y,m,d)=>`${y}-${pad(m+1)}-${pad(d)}`;
-function render(){const y=shown.getFullYear(),m=shown.getMonth();monthEl.textContent=`${y}年 ${m+1}月`;daysEl.innerHTML='';const first=new Date(y,m,1).getDay(),count=new Date(y,m+1,0).getDate(),prevCount=new Date(y,m,0).getDate();for(let i=0;i<42;i++){let d,mm=m,yy=y,muted=false;if(i<first){d=prevCount-first+i+1;mm=m-1;muted=true}else if(i>=first+count){d=i-first-count+1;mm=m+1;muted=true}else d=i-first+1;if(mm<0){mm=11;yy--}if(mm>11){mm=0;yy++}const k=key(yy,mm,d),items=records[k]||[];const cell=document.createElement('div');cell.className='day'+(muted?' muted':'');if(items.length){cell.classList.add('has-event');if(items.some(x=>x.kind==='debut'||x.kind==='milestone'))cell.classList.add(items.some(x=>x.kind==='debut')?'debut':'milestone');if(items.some(x=>x.kind==='upcoming'))cell.classList.add('upcoming');}cell.innerHTML=`<span class="num">${d}</span>${items.length?`<div class="dots">${items.map(x=>`<i class="dot ${x.kind}"></i>`).join('')}</div><div class="tag">${items.map(x=>x.label).join(' / ')}</div>`:''}`;cell.addEventListener('click',()=>showDetail(k,items));daysEl.appendChild(cell)}}
-function showDetail(k,items){const [y,m,d]=k.split('-');if(!items.length){detail.innerHTML=`<h3>${y}年${Number(m)}月${Number(d)}日</h3><p class="empty">这一天暂无已录入的共同演出演出记录。</p>`;return}detail.innerHTML=`<h3>${y}年${Number(m)}月${Number(d)}日</h3>`+items.map(x=>`<p><strong>${x.title}</strong></p><p>地点：${x.place}</p><p>节点：${x.label} · ${x.status}</p><p class="empty">共演累计场次：待补录</p>`).join('<hr style="border:0;border-top:1px solid #d8d4ca;margin:14px 0">')}
-document.getElementById('prev').onclick=()=>{shown.setMonth(shown.getMonth()-1);render()};document.getElementById('next').onclick=()=>{shown.setMonth(shown.getMonth()+1);render()};render();showDetail('2026-12-04',records['2026-12-04']);
+let events=[], viewYear=2026, viewMonth=11, selectedDate=null;
+const daysEl=document.getElementById('days'),monthLabel=document.getElementById('monthLabel'),detail=document.getElementById('detail');
+const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
+function kindOf(e){if(e.status==='upcoming')return 'upcoming';if(e.milestone)return 'milestone';if(e.debut)return 'debut';return 'regular'}
+function recordsOn(date){return events.filter(e=>e.date===date)}
+function render(){
+ monthLabel.innerHTML=`${viewYear} <small>${String(viewMonth+1).padStart(2,'0')} / ${monthNames[viewMonth]}</small>`;
+ daysEl.innerHTML='';
+ const first=new Date(viewYear,viewMonth,1).getDay(), total=new Date(viewYear,viewMonth+1,0).getDate();
+ for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';daysEl.appendChild(e)}
+ for(let n=1;n<=total;n++){
+  const date=`${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`,items=recordsOn(date);
+  const cell=document.createElement('div');cell.className='day'+(items.length?' has-event':'')+(selectedDate===date?' selected':'');
+  cell.innerHTML=`<span class="num">${n}</span>`+(items.length?`<div class="dots">${items.map(x=>`<i class="dot ${kindOf(x)}"></i>`).join('')}</div><span class="tag">${items.map(x=>x.number+'场').join(' / ')}</span>`:'');
+  if(items.length)cell.addEventListener('click',()=>{selectedDate=date;render();showDetail(date)});
+  daysEl.appendChild(cell);
+ }
+ if(selectedDate&&selectedDate.slice(0,7)===`${viewYear}-${String(viewMonth+1).padStart(2,'0')}`)showDetail(selectedDate);
+}
+function showDetail(date){
+ const items=recordsOn(date);
+ detail.innerHTML=items.map(x=>{
+  const badges=[];
+  if(x.debut)badges.push(`<span class="badge debut">${x.debut}</span>`);
+  if(x.milestone)badges.push(`<span class="badge milestone">共演第${x.milestone}场</span>`);
+  if(x.status==='upcoming')badges.push(`<span class="badge upcoming">待演出</span>`);
+  else badges.push(`<span class="badge">已完成 · 共演第${x.number}场</span>`);
+  return `<article><div class="detail-top"><div><div class="date">${x.date.replaceAll('-','.')} · ${x.time}</div><h2>第${x.number}场｜《${x.title}》</h2></div></div>${badges.join('')}<p>演出地点：${x.city} · ${x.theatre}</p><p>主要卡司：${x.cast}</p>${x.note?`<p>备注：${x.note}</p>`:''}</article>`;
+ }).join('<hr style="border:0;border-top:1px solid #dfe3df;margin:17px 0">');
+}
+async function init(){
+ try{
+  const response=await fetch('./timeline.json');
+  if(!response.ok)throw new Error('timeline.json 未能加载');
+  const data=await response.json();events=data.events||[];
+  const done=events.filter(x=>x.status==='completed').length,up=events.filter(x=>x.status==='upcoming').length;
+  document.getElementById('completedCount').textContent=done;
+  document.getElementById('upcomingCount').textContent=up;
+  document.getElementById('totalCount').textContent=events.length;
+  render();
+ }catch(error){
+  detail.innerHTML='<h2>暂时无法读取时间轴数据</h2><p>请确认 timeline.json 与 timeline.html 位于仓库同一目录，并且文件名完全一致。</p>';
+  console.error(error);
+ }
+}
+
+document.getElementById('prev').addEventListener('click',()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--}render()});
+document.getElementById('next').addEventListener('click',()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++}render()});
+init();
 </script></body></html>
