@@ -1,82 +1,275 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>01 / Timeline — ECHO&MARK</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>共同出演日历｜ECHO&MARK</title>
 <style>
-:root{--paper:#F8F7F2;--cream:#EEECE3;--green:#AFC2BE;--blue:#D5E0E4;--purple:#D8D4DF;--red:#B98278;--ink:#625F59;--muted:#99968e;--line:#e5e1d8}
-*{box-sizing:border-box;margin:0;padding:0}body{background:var(--paper);color:var(--ink);font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.8}a{color:inherit;text-decoration:none}
-header{padding:22px 7%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line)}.logo{font-size:21px;letter-spacing:3px}header a:last-child{font-size:13px;color:#8c8a82}
-main{max-width:1050px;margin:auto;padding:55px 24px 80px}.eyebrow{font-size:11px;letter-spacing:4px;color:#a4a197}.heading{display:flex;justify-content:space-between;align-items:end;gap:20px;margin:8px 0 25px}.heading h1{font-size:clamp(30px,5vw,43px);font-weight:normal;letter-spacing:3px}.heading p{font-size:13px;color:var(--muted)}
-.stats{display:flex;gap:12px;flex-wrap:wrap;margin:0 0 25px}.stat{background:rgba(255,255,255,.55);border:1px solid var(--line);padding:11px 17px;min-width:145px}.stat b{display:block;font-size:21px;font-weight:normal}.stat span{font-size:11px;letter-spacing:1px;color:var(--muted)}
-.special{padding:16px 19px;margin:0 0 24px;background:#edf1f2;border:1px solid #d5e0e4}.special .kicker{font-size:10px;letter-spacing:2px;color:#7f969d}.special h2{font-size:18px;font-weight:normal;margin:3px 0}.special p{font-size:12px;color:#77766f}
-.calendar{background:rgba(255,255,255,.5);border:1px solid var(--line);padding:25px 28px 28px}.cal-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}.month-label{font-size:22px;letter-spacing:2px}.month-label small{font-size:12px;color:var(--muted);letter-spacing:1px;margin-left:8px}.controls{display:flex;gap:8px}.controls button{width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--ink);cursor:pointer;font-size:17px}.controls button:hover{background:var(--cream)}
-.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}.weekdays div{font-size:11px;color:#aaa69d;padding:8px 0;border-bottom:1px solid var(--line)}.day{min-height:83px;border-bottom:1px solid #eeece5;position:relative;padding:9px 3px 5px;cursor:default}.day .num{display:inline-flex;width:29px;height:29px;align-items:center;justify-content:center;border-radius:50%;font-size:13px}.day.empty{pointer-events:none}.day.has-event{cursor:pointer}.day.has-event:hover{background:#f2f3ef}.day.selected{background:#f0f2ef}.day.selected .num{background:var(--ink);color:white}.dots{display:flex;justify-content:center;gap:4px;margin-top:6px;flex-wrap:wrap}.dot{width:6px;height:6px;border-radius:50%;display:inline-block}.dot.regular{background:var(--green)}.dot.milestone{background:var(--red)}.dot.debut{background:var(--purple)}.dot.upcoming{background:var(--blue);outline:1px solid #9eafb2}.day .tag{display:block;font-size:9px;color:#9b968d;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;margin-top:3px}
-.legend{display:flex;gap:15px;flex-wrap:wrap;padding:17px 2px 0;font-size:11px;color:#918e86}.legend span{display:flex;align-items:center;gap:6px}.detail{margin-top:22px;padding:23px 25px;background:#f0f2ef;border:1px solid #e0e5e1;min-height:130px}.detail-top{display:flex;justify-content:space-between;gap:12px;align-items:start}.detail h2{font-size:20px;font-weight:normal}.detail .date{font-size:11px;color:#929087;letter-spacing:2px}.detail p{font-size:13px;color:#77766f;margin-top:8px}.badge{display:inline-block;font-size:10px;letter-spacing:1px;padding:3px 9px;margin:8px 5px 0 0;background:#e2e9e6;color:#687b75}.badge.debut{background:#e9e6ed;color:#777083}.badge.milestone{background:#f0e4e0;color:#a36f66}.badge.upcoming{background:#e3ecef;color:#6d858c}.badge.special{background:#dce8eb;color:#637f88}.empty-note{color:#aaa69d;font-size:13px;padding-top:9px}.footnote{font-size:11px;color:#aaa69d;margin-top:20px;text-align:center}
-@media(max-width:620px){header{padding:18px 5%}main{padding:38px 13px 60px}.calendar{padding:15px 10px 18px}.day{min-height:66px;padding-top:7px}.day .num{width:26px;height:26px}.day .tag{font-size:8px}.heading{display:block}.heading p{margin-top:5px}.detail{padding:18px}.stat{min-width:125px}}
-</style></head>
+:root{
+  --paper:#F8F7F2;--oat:#EEECE3;--sage:#AFC2BE;--mist:#D5E0E4;
+  --lav:#D8D4DF;--brick:#B98278;--ink:#625F59;--line:#DEDCD3;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Songti SC","Noto Serif CJK SC",Georgia,serif}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1040px;margin:0 auto;padding:26px 20px 60px}
+.top{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid var(--line);padding:8px 0 18px;font:12px Georgia,serif;letter-spacing:2px}
+.top a{letter-spacing:1px}
+header{text-align:center;padding:46px 0 26px}
+.eyebrow{font:12px Georgia,serif;letter-spacing:3px;color:#8C9691}
+h1{font-size:clamp(27px,5vw,42px);font-weight:400;letter-spacing:5px;margin:14px 0 8px}
+.sub{font:italic 15px Georgia,serif;color:#92918A}
+.intro{font-size:13px;line-height:1.9;margin:22px auto 0;max-width:560px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:24px auto 34px;max-width:700px}
+.stat{background:var(--oat);padding:16px 8px;text-align:center}
+.stat strong{display:block;font:26px Georgia,serif;font-weight:400;margin-bottom:5px}
+.stat span{font-size:11px;letter-spacing:1px;color:#858078}
+.calendar-card{background:#fffdf9;border:1px solid var(--line);padding:22px;border-radius:3px}
+.monthbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:20px}
+.monthbar button{border:1px solid var(--line);background:transparent;color:var(--ink);padding:8px 13px;font:inherit;font-size:13px;cursor:pointer}
+.monthtitle{font:21px Georgia,serif;letter-spacing:2px}
+.weekdays,.days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));text-align:center}
+.weekdays div{font-size:11px;color:#969188;padding:8px 0 12px}
+.day{min-height:74px;border-top:1px solid #eeece6;border-right:1px solid #f1efe9;padding:8px 2px 5px;position:relative;cursor:default}
+.day:nth-child(7n){border-right:0}
+.day.empty{background:transparent}
+.day.has-event{cursor:pointer}
+.daynum{font:14px Georgia,serif}
+.dot{display:block;width:7px;height:7px;border-radius:50%;margin:8px auto 0;background:var(--sage)}
+.day.milestone .dot{background:var(--brick)}
+.day.debut .dot{background:var(--lav)}
+.day.upcoming .dot{background:var(--mist);border:1px solid #9EAFB5}
+.day.selected{background:#F0F1EC}
+.day.selected .daynum{font-weight:bold}
+.legend{display:flex;flex-wrap:wrap;gap:15px;margin:18px 2px 2px;font-size:11px;color:#89857D}
+.legend i{display:inline-block;width:7px;height:7px;border-radius:50%;margin-right:6px}
+.detail{margin-top:22px;background:var(--oat);padding:22px;min-height:130px}
+.detail-empty{text-align:center;color:#969188;font-size:13px;padding:24px 5px}
+.detail-date{font:13px Georgia,serif;letter-spacing:1px;color:#8C8981}
+.detail h2{font-size:21px;font-weight:400;margin:10px 0 15px}
+.badges{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 15px}
+.badge{font-size:11px;padding:5px 9px;background:#fffdf9;border:1px solid #e2dfd5}
+.badge.red{color:#9B665E;border-color:#D9B8B1}
+.badge.purple{color:#777184;border-color:#C9C3D2}
+.badge.blue{color:#788C92;border-color:#C6D3D7}
+.info{display:grid;grid-template-columns:90px 1fr;gap:9px 12px;font-size:13px;line-height:1.7}
+.label{color:#928D83}
+.foot{text-align:center;font:11px Georgia,serif;letter-spacing:1px;color:#aaa49a;margin-top:35px}
+@media(max-width:600px){
+ .wrap{padding:16px 12px 40px}
+ header{padding:35px 0 20px}
+ .calendar-card{padding:12px 8px}
+ .day{min-height:58px;padding-top:7px}
+ .daynum{font-size:13px}
+ .monthtitle{font-size:18px}
+ .monthbar button{padding:7px 9px}
+ .legend{gap:10px;font-size:10px}
+ .detail{padding:17px 14px}
+ .info{grid-template-columns:75px 1fr}
+}
+</style>
+</head>
 <body>
-<header><a class="logo" href="index.html">ECHO&MARK</a><a href="index.html">← 返回档案馆首页</a></header>
-<main>
-<div class="eyebrow">01 / TIMELINE</div><div class="heading"><h1>共同出演日历</h1><p>Every date holds a memory.</p></div>
-<div class="stats">
- <div class="stat"><b id="completedCount">37</b><span>已完成共演场次</span></div>
- <div class="stat"><b id="upcomingCount">3</b><span>未来排期</span></div>
- <div class="stat"><b id="totalCount">40</b><span>正式共演记录</span></div>
+<div class="wrap">
+
+<div class="top">
+<a href="./index.html">← ECHO&MARK</a>
+<span>ARCHIVE / 01</span>
 </div>
-<section class="calendar" aria-label="演出日历"><div class="cal-head"><div class="month-label" id="monthLabel"></div><div class="controls"><button id="prev" aria-label="上个月">‹</button><button id="next" aria-label="下个月">›</button></div></div><div class="weekdays"><div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div></div><div class="days" id="days"></div>
-<div class="legend"><span><i class="dot regular"></i>共同出演</span><span><i class="dot debut"></i>一搭/二搭/三搭首演</span><span><i class="dot milestone"></i>整数场纪念</span><span><i class="dot upcoming"></i>待演出</span></div></section>
-<section class="detail" id="detail" aria-live="polite"><div class="detail-top"><div><div class="date">SELECT A DATE</div><h2>选择日历中有标记的日期</h2></div></div><p>点击有演出标记的日期，查看时间、剧目、剧场、主要卡司与备注。</p></section>
-<p class="footnote">正式共演场次只统计张泽与毛二共同出演的剧目场次。</p>
-</main>
+
+<header>
+<div class="eyebrow">01 / TIMELINE</div>
+<h1>共同出演日历</h1>
+<div class="sub">Every date holds a memory.</div>
+<p class="intro">
+记录张泽与毛二共同登台的每一个日期。<br>
+戏剧予我们千百次相爱。
+</p>
+</header>
+
+<section class="stats">
+<div class="stat"><strong id="completedCount">—</strong><span>已完成共演</span></div>
+<div class="stat"><strong id="upcomingCount">—</strong><span>未来排期</span></div>
+<div class="stat"><strong id="totalCount">—</strong><span>正式共演记录</span></div>
+</section>
+
+<section class="calendar-card">
+<div class="monthbar">
+<button id="prevMonth" type="button">← 上个月</button>
+<div class="monthtitle" id="monthTitle">2026 / 12</div>
+<button id="nextMonth" type="button">下个月 →</button>
+</div>
+
+<div class="weekdays">
+<div>日</div><div>一</div><div>二</div><div>三</div><div>四</div><div>五</div><div>六</div>
+</div>
+
+<div class="days" id="calendarDays"></div>
+
+<div class="legend">
+<span><i style="background:var(--sage)"></i>共同出演</span>
+<span><i style="background:var(--brick)"></i>整数场纪念</span>
+<span><i style="background:var(--lav)"></i>新搭首演</span>
+<span><i style="background:var(--mist);border:1px solid #9EAFB5"></i>待演出</span>
+</div>
+</section>
+
+<section class="detail" id="detail">
+<div class="detail-empty">选择日历中有标记的日期，查看共同出演记录。</div>
+</section>
+
+<div class="foot">ECHO & MARK · EVERY MOMENT LEAVES AN ECHO</div>
+</div>
+
 <script>
-let events=[], viewYear=2026, viewMonth=11, selectedDate=null;
-const daysEl=document.getElementById('days'),monthLabel=document.getElementById('monthLabel'),detail=document.getElementById('detail');
-const monthNames=['JANUARY','FEBRUARY','MARCH','APRIL','MAY','JUNE','JULY','AUGUST','SEPTEMBER','OCTOBER','NOVEMBER','DECEMBER'];
-function kindOf(e){if(e.status==='upcoming')return 'upcoming';if(e.milestone)return 'milestone';if(e.debut)return 'debut';return 'regular'}
-function recordsOn(date){return events.filter(e=>e.date===date)}
-function render(){
- monthLabel.innerHTML=`${viewYear} <small>${String(viewMonth+1).padStart(2,'0')} / ${monthNames[viewMonth]}</small>`;
- daysEl.innerHTML='';
- const first=new Date(viewYear,viewMonth,1).getDay(), total=new Date(viewYear,viewMonth+1,0).getDate();
- for(let i=0;i<first;i++){const e=document.createElement('div');e.className='day empty';daysEl.appendChild(e)}
- for(let n=1;n<=total;n++){
-  const date=`${viewYear}-${String(viewMonth+1).padStart(2,'0')}-${String(n).padStart(2,'0')}`,items=recordsOn(date);
-  const cell=document.createElement('div');cell.className='day'+(items.length?' has-event':'')+(selectedDate===date?' selected':'');
-  cell.innerHTML=`<span class="num">${n}</span>`+(items.length?`<div class="dots">${items.map(x=>`<i class="dot ${kindOf(x)}"></i>`).join('')}</div><span class="tag">${items.map(x=>x.number+'场').join(' / ')}</span>`:'');
-  if(items.length)cell.addEventListener('click',()=>{selectedDate=date;render();showDetail(date)});
-  daysEl.appendChild(cell);
- }
- if(selectedDate&&selectedDate.slice(0,7)===`${viewYear}-${String(viewMonth+1).padStart(2,'0')}`)showDetail(selectedDate);
-}
-function showDetail(date){
- const items=recordsOn(date);
- detail.innerHTML=items.map(x=>{
-  const badges=[];
-  if(x.debut)badges.push(`<span class="badge debut">${x.debut}</span>`);
-  if(x.milestone)badges.push(`<span class="badge milestone">共演第${x.milestone}场</span>`);
-  if(x.status==='upcoming')badges.push(`<span class="badge upcoming">待演出</span>`);
-  else badges.push(`<span class="badge">已完成 · 共演第${x.number}场</span>`);
-  return `<article><div class="detail-top"><div><div class="date">${x.date.replaceAll('-','.')} · ${x.time}</div><h2>第${x.number}场｜《${x.title}》</h2></div></div>${badges.join('')}<p>演出地点：${x.city} · ${x.theatre}</p><p>主要卡司：${x.cast}</p>${x.note?`<p>备注：${x.note}</p>`:''}</article>`;
- }).join('<hr style="border:0;border-top:1px solid #dfe3df;margin:17px 0">');
-}
-async function init(){
- try{
-  const response=await fetch('./timeline.json');
-  if(!response.ok)throw new Error('timeline.json 未能加载');
-  const data=await response.json();events=data.events||[];
-  const done=events.filter(x=>x.status==='completed').length,up=events.filter(x=>x.status==='upcoming').length;
-  document.getElementById('completedCount').textContent=done;
-  document.getElementById('upcomingCount').textContent=up;
-  document.getElementById('totalCount').textContent=events.length;
-  render();
- }catch(error){
-  detail.innerHTML='<h2>暂时无法读取时间轴数据</h2><p>请确认 timeline.json 与 timeline.html 位于仓库同一目录，并且文件名完全一致。</p>';
-  console.error(error);
- }
+const events = [
+{number:1,date:"2023-08-18",time:"19:30",play:"周生如故",city:"上海",theatre:"云峰剧院",cast:["张泽","徐瑶","毛二","李奇","钱安琪"],note:"一轮首演",debut:"一搭首演",status:"completed"},
+{number:2,date:"2023-08-19",time:"19:30",play:"周生如故",city:"上海",theatre:"云峰剧院",cast:["张泽","徐瑶","毛二","李奇","钱安琪"],note:"",status:"completed"},
+{number:3,date:"2023-08-20",time:"19:30",play:"周生如故",city:"上海",theatre:"云峰剧院",cast:["张泽","陈玉婷","毛二","李奇","毛钰懿"],note:"",status:"completed"},
+{number:4,date:"2023-08-29",time:"19:30",play:"周生如故",city:"上海",theatre:"云峰剧院",cast:["张泽","陈玉婷","毛二","黎尧瞳","毛钰懿"],note:"",status:"completed"},
+{number:5,date:"2023-12-29",time:"19:30",play:"周生如故",city:"上海",theatre:"上剧场",cast:["张泽","徐瑶","毛二","黎尧瞳","毛钰懿"],note:"二轮首演",status:"completed"},
+{number:6,date:"2023-12-31",time:"21:15",play:"周生如故",city:"上海",theatre:"上剧场",cast:["张泽","徐瑶","毛二","黎尧瞳","毛钰懿"],note:"跨年特返",status:"completed"},
+{number:7,date:"2024-01-01",time:"14:00",play:"周生如故",city:"上海",theatre:"上剧场",cast:["张泽","徐瑶","毛二","黎尧瞳","毛钰懿"],note:"元旦特返",status:"completed"},
+{number:8,date:"2024-01-06",time:"19:30",play:"周生如故",city:"上海",theatre:"上剧场",cast:["张泽","徐瑶","毛二","李奇","毛钰懿"],note:"小末特返",status:"completed"},
+{number:9,date:"2024-07-20",time:"19:30",play:"周生如故",city:"宁波",theatre:"宁波文化广场大剧院",cast:["张泽","陈玉婷","毛二","黎尧瞳","毛钰懿"],note:"首巡特返",status:"completed"},
+{number:10,date:"2024-07-25",time:"19:30",play:"周生如故",city:"上海",theatre:"上剧场",cast:["张泽","陈玉婷","毛二","黎尧瞳","毛钰懿"],note:"三轮首演",status:"completed"},
+{number:11,date:"2024-07-27",time:"19:30",play:"周生如故",city:"上海",theatre:"上剧场",cast:["张泽","陈玉婷","毛二","李奇","钱安琪"],note:"",status:"completed"},
+{number:12,date:"2024-12-28",time:"14:00",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","赵毅劼","徐泽辉","李玉言"],note:"",debut:"二搭首演",status:"completed"},
+{number:13,date:"2025-01-05",time:"14:00",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","赵毅劼","张玮伦","赵钱龙"],note:"",status:"completed"},
+{number:14,date:"2025-01-09",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","李秋盟","张玮伦","邵玎"],note:"",status:"completed"},
+{number:15,date:"2025-01-11",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","赵毅劼","张玮伦","李玉言"],note:"",status:"completed"},
+{number:16,date:"2025-01-14",time:"19:30",play:"周生如故",city:"上海",theatre:"人民大舞台",cast:["张泽","徐瑶","毛二","李奇","毛钰懿"],note:"",status:"completed"},
+{number:17,date:"2025-01-19",time:"19:30",play:"周生如故",city:"上海",theatre:"人民大舞台",cast:["张泽","徐瑶","毛二","黎尧瞳","毛钰懿"],note:"四轮大末",status:"completed"},
+{number:18,date:"2025-02-22",time:"19:30",play:"周生如故",city:"杭州",theatre:"金沙湖大剧院",cast:["张泽","陈玉婷","毛二","黎尧瞳","毛钰懿"],note:"",status:"completed"},
+{number:19,date:"2025-05-03",time:"14:00",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","赵毅劼","张玮伦","赵钱龙"],note:"",status:"completed"},
+{number:20,date:"2025-05-04",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","赵毅劼","张玮伦","赵钱龙"],note:"",status:"completed"},
+{number:21,date:"2025-05-09",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"上剧场",cast:["毛二","张泽","李秋盟","徐泽辉","李玉言"],note:"",status:"completed"},
+{number:22,date:"2025-05-24",time:"19:30",play:"锦衣卫之刀与花",city:"杭州",theatre:"金沙湖大剧院",cast:["毛二","张泽","李秋盟","张玮伦","邵玎"],note:"",status:"completed"},
+{number:23,date:"2025-06-14",time:"19:30",play:"锦衣卫之刀与花",city:"慈溪",theatre:"慈溪大剧院",cast:["毛二","张泽","李秋盟","徐泽辉","赵钱龙"],note:"",status:"completed"},
+{number:24,date:"2025-06-15",time:"14:30",play:"锦衣卫之刀与花",city:"慈溪",theatre:"慈溪大剧院",cast:["毛二","张泽","李秋盟","徐泽辉","邵玎"],note:"",status:"completed"},
+{number:25,date:"2025-07-11",time:"19:30",play:"锦衣卫之刀与花",city:"南京",theatre:"南京保利大剧院",cast:["毛二","张泽","李秋盟","徐泽辉","赵钱龙"],note:"",status:"completed"},
+{number:26,date:"2025-09-13",time:"19:30",play:"锦衣卫之刀与花",city:"北京",theatre:"保利剧院",cast:["毛二","张泽","李秋盟","张玮伦","邵玎"],note:"",status:"completed"},
+{number:27,date:"2025-10-05",time:"19:30",play:"锦衣卫之刀与花",city:"太原",theatre:"山西大剧院",cast:["毛二","张泽","赵毅劼","徐泽辉","邵玎"],note:"",status:"completed"},
+{number:28,date:"2025-12-31",time:"21:00",play:"锦衣卫之刀与花",city:"上海",theatre:"西岸大剧院",cast:["毛二","张泽","赵毅劼","张玮伦","李玉言"],note:"跨年特返",status:"completed"},
+{number:29,date:"2026-01-02",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"西岸大剧院",cast:["毛二","张泽","赵毅劼","徐泽辉","邵玎"],note:"",status:"completed"},
+{number:30,date:"2026-01-03",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"西岸大剧院",cast:["毛二","张泽","李秋盟","张玮伦","赵钱龙"],note:"",status:"completed"},
+{number:31,date:"2026-05-31",time:"19:30",play:"锦衣卫之刀与花",city:"北京",theatre:"天桥艺术中心",cast:["毛二","张泽","李秋盟","张玮伦","邵玎"],note:"",status:"completed"},
+{number:32,date:"2026-06-07",time:"19:30",play:"锦衣卫之刀与花",city:"南京",theatre:"南京保利大剧院",cast:["毛二","张泽","赵毅劼","徐泽辉","邵玎"],note:"",status:"completed"},
+{number:33,date:"2026-06-17",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"上海文化广场",cast:["毛二","张泽","李秋盟","张玮伦","赵钱龙"],note:"",status:"completed"},
+{number:34,date:"2026-06-19",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"上海文化广场",cast:["毛二","张泽","宗雪健","徐泽辉","赵钱龙"],note:"",status:"completed"},
+{number:35,date:"2026-08-22",time:"20:00",play:"兰陵鬼面异闻录",city:"上海",theatre:"瓦肆 VAS est",cast:["张泽","刘浩冉","毛二","舒杨","霍泽安"],note:"",debut:"三搭首演",status:"completed"},
+{number:36,date:"2026-09-04",time:"20:00",play:"兰陵鬼面异闻录",city:"上海",theatre:"瓦肆 VAS est",cast:["张泽","徐丽东","毛二","舒杨","霍泽安"],note:"大末特返",status:"completed"},
+{number:37,date:"2026-10-28",time:"19:30",play:"锦衣卫之刀与花",city:"天津",theatre:"天津大剧院",cast:["毛二","张泽","赵毅劼","徐泽辉","邵玎"],note:"",status:"completed"},
+{number:38,date:"2026-12-04",time:"19:30",play:"锦衣卫之刀与花",city:"南京",theatre:"南京保利大剧院",cast:["毛二","张泽","赵毅劼","张玮伦","邵玎"],note:"",status:"upcoming"},
+{number:39,date:"2026-12-19",time:"19:30",play:"锦衣卫之刀与花",city:"上海",theatre:"西岸大剧院",cast:["毛二","张泽","赵毅劼","张玮伦","邵玎"],note:"",status:"upcoming"},
+{number:40,date:"2027-01-15",time:"20:00",play:"兰陵鬼面异闻录",city:"上海",theatre:"瓦肆 VAS est",cast:["张泽","刘浩冉","毛二","舒杨","赵钱龙"],note:"二轮首演",status:"upcoming"}
+];
+
+const completed=events.filter(e=>e.status==="completed").length;
+const upcoming=events.filter(e=>e.status==="upcoming").length;
+document.getElementById("completedCount").textContent=completed;
+document.getElementById("upcomingCount").textContent=upcoming;
+document.getElementById("totalCount").textContent=events.length;
+
+let viewYear=2026,viewMonth=11,selectedDate="";
+const byDate={};
+events.forEach(e=>{
+  if(!byDate[e.date])byDate[e.date]=[];
+  byDate[e.date].push(e);
+});
+
+function renderCalendar(){
+  const first=new Date(viewYear,viewMonth,1);
+  const startDay=first.getDay();
+  const daysInMonth=new Date(viewYear,viewMonth+1,0).getDate();
+  document.getElementById("monthTitle").textContent=
+    viewYear+" / "+String(viewMonth+1).padStart(2,"0");
+
+  const grid=document.getElementById("calendarDays");
+  grid.innerHTML="";
+
+  for(let i=0;i<startDay;i++){
+    const blank=document.createElement("div");
+    blank.className="day empty";
+    grid.appendChild(blank);
+  }
+
+  for(let day=1;day<=daysInMonth;day++){
+    const date=viewYear+"-"+String(viewMonth+1).padStart(2,"0")+"-"+String(day).padStart(2,"0");
+    const records=byDate[date]||[];
+    const cell=document.createElement("div");
+    cell.className="day"+(records.length?" has-event":"");
+
+    if(records.length){
+      const e=records[0];
+      if(e.status==="upcoming")cell.classList.add("upcoming");
+      else if(e.number%10===0)cell.classList.add("milestone");
+      else if(e.debut)cell.classList.add("debut");
+
+      if(selectedDate===date)cell.classList.add("selected");
+      cell.addEventListener("click",()=>{
+        selectedDate=date;
+        renderCalendar();
+        renderDetail(date);
+      });
+    }
+
+    cell.innerHTML='<span class="daynum">'+day+'</span>'+
+      (records.length?'<span class="dot"></span>':"");
+    grid.appendChild(cell);
+  }
 }
 
-document.getElementById('prev').addEventListener('click',()=>{viewMonth--;if(viewMonth<0){viewMonth=11;viewYear--}render()});
-document.getElementById('next').addEventListener('click',()=>{viewMonth++;if(viewMonth>11){viewMonth=0;viewYear++}render()});
-init();
-</script></body></html>
+function renderDetail(date){
+  const box=document.getElementById("detail");
+  const records=byDate[date]||[];
+
+  if(!records.length){
+    box.innerHTML='<div class="detail-empty">这一天没有共同出演记录。</div>';
+    return;
+  }
+
+  box.innerHTML=records.map(e=>{
+    const badges=[];
+    if(e.status==="upcoming"){
+      badges.push('<span class="badge blue">待演出</span>');
+    }else if(e.number%10===0){
+      badges.push('<span class="badge red">第'+e.number+'场 · 整数场纪念</span>');
+    }
+
+    if(e.debut){
+      badges.push('<span class="badge purple">'+e.debut+'</span>');
+    }
+    if(e.note){
+      badges.push('<span class="badge">'+e.note+'</span>');
+    }
+
+    return '<article>'+
+      '<div class="detail-date">'+e.date.replace(/-/g,'.')+' · '+e.time+'</div>'+
+      '<h2>'+e.play+'</h2>'+
+      '<div class="badges">'+badges.join("")+'</div>'+
+      '<div class="info">'+
+      '<div class="label">共演场次</div><div>第 '+e.number+' 场</div>'+
+      '<div class="label">演出地点</div><div>'+e.city+' · '+e.theatre+'</div>'+
+      '<div class="label">主要卡司</div><div>'+e.cast.join(" / ")+'</div>'+
+      (e.note?'<div class="label">备注</div><div>'+e.note+'</div>':"")+
+      '</div></article>';
+  }).join('<hr style="border:0;border-top:1px solid #dcd8ce;margin:18px 0">');
+}
+
+document.getElementById("prevMonth").addEventListener("click",()=>{
+  viewMonth--;
+  if(viewMonth<0){viewMonth=11;viewYear--;}
+  renderCalendar();
+});
+
+document.getElementById("nextMonth").addEventListener("click",()=>{
+  viewMonth++;
+  if(viewMonth>11){viewMonth=0;viewYear++;}
+  renderCalendar();
+});
+
+renderCalendar();
+</script>
+</body>
+</html>
