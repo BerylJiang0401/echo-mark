@@ -41,6 +41,8 @@ section{padding:65px 9%;max-width:1100px;margin:auto}
 .card{padding:30px 20px;min-height:155px;text-decoration:none;color:var(--ink);border:1px solid #E5E2D9;transition:.3s;background:rgba(255,255,255,.35)}
 .card:nth-child(2){background:#EEF2F1}.card:nth-child(3){background:#F0EFF3}.card:nth-child(4){background:#F3F0E8}.card:nth-child(5){background:#F2EFED}.card:nth-child(6){background:#EDF1F2}
 .card:hover{transform:translateY(-5px);border-color:var(--green)}
+.card{cursor:pointer;position:relative}
+.card:focus-visible{outline:2px solid var(--red);outline-offset:4px}
 .card .number{font-size:11px;color:var(--red);letter-spacing:2px}
 .card h3{font-size:19px;font-weight:normal;margin:12px 0 5px}
 .card p{font-size:12px;color:#96938C}
@@ -67,7 +69,7 @@ footer{text-align:center;padding:40px 15px;font-size:11px;letter-spacing:2px;col
 <section class="intro" id="about"><div class="section-label">ABOUT THE ARCHIVE</div><h2 class="section-title">关于这座档案馆</h2><p>戏剧予我们千百次相爱。<br>这里收藏有关泽猫的排期、影像、repo等等……<br>将散落的记忆整理成册，让幸福的瞬间有迹可循。</p><div class="final-words">爱是印记（mark），<br>爱是回音（echo）。</div></section>
 <div class="divider"></div>
 <section id="archive"><div class="section-label">COLLECTIONS</div><h2 class="section-title">档案目录</h2><div class="grid">
-<a class="card" href="#timeline" data-search="时间轴 演出排期 重要节点记录 日期 日历"><div class="number">01 / TIMELINE</div><h3>时间轴</h3><p>演出排期、重要节点记录 →</p></a>
+<a class="card" href="/echo-mark/timeline.html" data-search="时间轴 演出排期 重要节点记录 日期 日历"><div class="number">01 / TIMELINE</div><h3>时间轴</h3><p>演出排期、重要节点记录 →</p></a>
 <a class="card" href="#photos" data-search="演出剧照 舞台照片 演出现场 影像"><div class="number">02 / STAGE PHOTOS</div><h3>演出剧照</h3><p>演出现场的影像记录 →</p></a>
 <a class="card" href="#materials" data-search="官方物料 剧组 演员 官方照片 花絮 切片 视频"><div class="number">03 / OFFICIAL MATERIALS</div><h3>官方物料</h3><p>剧组及演员发布的照片、视频与花絮 →</p></a>
 <a class="card" href="#sd" data-search="返场与SD 返场记录 SD记录 舞台 互动"><div class="number">04 / ENCORE & SD</div><h3>返场与SD</h3><p>返场记录、SD记录 →</p></a>
