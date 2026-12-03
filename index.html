@@ -3,405 +3,86 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Echo Mark — Digital Archive</title>
-
+<title>Echo&Mark — Digital Archive</title>
 <style>
-:root {
-  --paper: #F8F7F2;
-  --cream: #EEECE3;
-  --green: #AFC2BE;
-  --blue: #D5E0E4;
-  --purple: #D8D4DF;
-  --red: #B98278;
-  --ink: #625F59;
-}
-
-* {
-  box-sizing: border-box;
-  margin: 0;
-  padding: 0;
-}
-
-html {
-  scroll-behavior: smooth;
-}
-
-body {
-  background: var(--paper);
-  color: var(--ink);
-  font-family: Georgia, "Songti SC", "SimSun", serif;
-  line-height: 1.8;
-}
-
-header {
-  padding: 25px 8%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  border-bottom: 1px solid #dedbd2;
-}
-
-.logo {
-  font-size: 23px;
-  letter-spacing: 3px;
-}
-
-nav {
-  display: flex;
-  gap: 25px;
-}
-
-nav a {
-  color: var(--ink);
-  text-decoration: none;
-  font-size: 13px;
-}
-
-nav a:hover {
-  color: var(--red);
-}
-
-.hero {
-  padding: 100px 20px 85px;
-  text-align: center;
-  background:
-    radial-gradient(circle at 15% 30%, #D5E0E4 0, transparent 25%),
-    radial-gradient(circle at 85% 70%, #D8D4DF 0, transparent 25%);
-}
-
-.eyebrow {
-  font-size: 11px;
-  letter-spacing: 5px;
-  color: #9A9A8E;
-}
-
-.hero h1 {
-  font-size: clamp(42px, 9vw, 76px);
-  font-weight: normal;
-  letter-spacing: 7px;
-  margin: 22px 0 12px;
-}
-
-.hero .subtitle {
-  font-size: 14px;
-  letter-spacing: 3px;
-  color: #8D918B;
-}
-
-.hero .chinese {
-  margin-top: 35px;
-  font-size: 16px;
-  letter-spacing: 4px;
-}
-
-.hero .line {
-  width: 45px;
-  height: 1px;
-  background: var(--red);
-  margin: 25px auto;
-}
-
-.date {
-  font-size: 12px;
-  letter-spacing: 2px;
-  color: #96948D;
-}
-
-section {
-  padding: 65px 9%;
-  max-width: 1100px;
-  margin: auto;
-}
-
-.section-label {
-  font-size: 11px;
-  letter-spacing: 4px;
-  color: #A4A49A;
-  margin-bottom: 8px;
-}
-
-.section-title {
-  font-size: 27px;
-  font-weight: normal;
-  margin-bottom: 30px;
-}
-
-.intro {
-  text-align: center;
-  max-width: 650px;
-}
-
-.intro p {
-  font-size: 14px;
-  color: #77766F;
-  line-height: 2.3;
-}
-
-.divider {
-  width: 100%;
-  height: 1px;
-  background: #E3E0D7;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 18px;
-}
-
-.card {
-  padding: 30px 20px;
-  min-height: 155px;
-  text-decoration: none;
-  color: var(--ink);
-  border: 1px solid #E5E2D9;
-  transition: .3s;
-  background: rgba(255,255,255,.35);
-}
-
-.card:nth-child(2) {
-  background: #EEF2F1;
-}
-
-.card:nth-child(3) {
-  background: #F0EFF3;
-}
-
-.card:nth-child(4) {
-  background: #F3F0E8;
-}
-
-.card:nth-child(5) {
-  background: #F2EFED;
-}
-
-.card:nth-child(6) {
-  background: #EDF1F2;
-}
-
-.card:hover {
-  transform: translateY(-5px);
-  border-color: var(--green);
-}
-
-.card .number {
-  font-size: 11px;
-  color: var(--red);
-  letter-spacing: 2px;
-}
-
-.card h3 {
-  font-size: 20px;
-  font-weight: normal;
-  margin: 12px 0 5px;
-}
-
-.card p {
-  font-size: 12px;
-  color: #96938C;
-}
-
-.memory {
-  text-align: center;
-  background: #EEF1EF;
-  padding: 45px 20px;
-}
-
-.memory p {
-  font-size: 14px;
-  margin: 15px 0 25px;
-}
-
-button {
-  background: transparent;
-  border: 1px solid #AAB9B3;
-  color: var(--ink);
-  padding: 10px 25px;
-  font-family: inherit;
-  cursor: pointer;
-  letter-spacing: 2px;
-}
-
-button:hover {
-  background: var(--green);
-}
-
-footer {
-  text-align: center;
-  padding: 40px 15px;
-  font-size: 11px;
-  letter-spacing: 2px;
-  color: #A09D95;
-}
-
-@media(max-width:650px) {
-  header {
-    padding: 18px 5%;
-    flex-direction: column;
-    gap: 12px;
-  }
-
-  nav {
-    gap: 15px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .hero {
-    padding: 85px 15px 70px;
-  }
-
-  section {
-    padding: 48px 7%;
-  }
-
-  .grid {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-  }
-
-  .card {
-    padding: 20px 13px;
-    min-height: 140px;
-  }
-}
-
-@media(max-width:360px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-}
+:root{--paper:#F8F7F2;--cream:#EEECE3;--green:#AFC2BE;--blue:#D5E0E4;--purple:#D8D4DF;--red:#B98278;--ink:#625F59}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--paper);color:var(--ink);font-family:Georgia,"Songti SC","SimSun",serif;line-height:1.8}
+header{padding:25px 8%;display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #dedbd2}
+.logo{font-size:23px;letter-spacing:3px}
+nav{display:flex;gap:25px;flex-wrap:wrap}
+nav a{color:var(--ink);text-decoration:none;font-size:13px}
+nav a:hover{color:var(--red)}
+.hero{padding:90px 20px 85px;text-align:center;background:radial-gradient(circle at 15% 30%,#D5E0E4 0,transparent 25%),radial-gradient(circle at 85% 70%,#D8D4DF 0,transparent 25%)}
+.eyebrow{font-size:11px;letter-spacing:5px;color:#9A9A8E}
+.hero h1{font-size:clamp(42px,9vw,76px);font-weight:normal;letter-spacing:7px;margin:22px 0 12px}
+.hero .subtitle{font-size:14px;letter-spacing:3px;color:#8D918B}
+.search-box{max-width:490px;margin:32px auto 25px;display:flex;align-items:center;background:rgba(255,255,255,.65);border:1px solid #D8D9D3;border-radius:30px;padding:5px 8px 5px 20px;transition:.3s}
+.search-box:focus-within{border-color:var(--green);box-shadow:0 0 0 3px rgba(175,194,190,.18)}
+.search-box input{flex:1;min-width:0;border:none;outline:none;background:transparent;color:var(--ink);font-family:inherit;font-size:14px;padding:10px 0}
+.search-box input::placeholder{color:#AAA9A1}
+.search-box button{border:none;background:var(--green);border-radius:50%;width:38px;height:38px;font-size:19px;cursor:pointer;color:var(--ink)}
+.search-results{max-width:490px;margin:-15px auto 22px;text-align:left}
+.search-results a{display:block;padding:12px 18px;margin-bottom:5px;background:rgba(255,255,255,.8);border:1px solid #E5E2D9;color:var(--ink);text-decoration:none;font-size:13px}
+.search-results a:hover{background:var(--blue)}
+.search-results p{font-size:13px;text-align:center;color:#99958E}
+.hero .chinese{margin-top:15px;font-size:16px;letter-spacing:4px}
+.hero .line{width:45px;height:1px;background:var(--red);margin:25px auto}
+.date{font-size:13px;letter-spacing:3px;color:#96948D}
+section{padding:65px 9%;max-width:1100px;margin:auto}
+.section-label{font-size:11px;letter-spacing:4px;color:#A4A49A;margin-bottom:8px}
+.section-title{font-size:27px;font-weight:normal;margin-bottom:30px}
+.intro{text-align:center;max-width:700px}
+.intro p{font-size:14px;color:#77766F;line-height:2.4}
+.intro .final-words{margin-top:22px;font-size:18px;letter-spacing:3px;color:#8B928B;line-height:2.1}
+.divider{width:100%;height:1px;background:#E3E0D7}
+.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{padding:30px 20px;min-height:155px;text-decoration:none;color:var(--ink);border:1px solid #E5E2D9;transition:.3s;background:rgba(255,255,255,.35)}
+.card:nth-child(2){background:#EEF2F1}.card:nth-child(3){background:#F0EFF3}.card:nth-child(4){background:#F3F0E8}.card:nth-child(5){background:#F2EFED}.card:nth-child(6){background:#EDF1F2}
+.card:hover{transform:translateY(-5px);border-color:var(--green)}
+.card .number{font-size:11px;color:var(--red);letter-spacing:2px}
+.card h3{font-size:19px;font-weight:normal;margin:12px 0 5px}
+.card p{font-size:12px;color:#96938C}
+.memory{text-align:center;background:#EEF1EF;padding:45px 20px}
+.memory p{font-size:14px;margin:15px 0 25px}
+.memory button{background:transparent;border:1px solid #AAB9B3;color:var(--ink);padding:10px 25px;font-family:inherit;cursor:pointer;letter-spacing:2px}
+.memory button:hover{background:var(--green)}
+footer{text-align:center;padding:40px 15px;font-size:11px;letter-spacing:2px;color:#A09D95}
+@media(max-width:650px){header{padding:18px 5%;flex-direction:column;gap:12px}nav{gap:15px;justify-content:center}.hero{padding:75px 15px 65px}section{padding:48px 7%}.grid{grid-template-columns:repeat(2,1fr);gap:10px}.card{padding:20px 13px;min-height:140px}}
+@media(max-width:360px){.grid{grid-template-columns:1fr}}
 </style>
 </head>
-
 <body>
-
-<header>
-  <div class="logo">ECHO MARK.</div>
-  <nav>
-    <a href="#home">首页</a>
-    <a href="#about">关于</a>
-    <a href="#archive">档案</a>
-    <a href="#memory">回忆</a>
-  </nav>
-</header>
-
+<header><div class="logo">ECHO&MARK</div><nav><a href="#home">首页</a><a href="#about">关于</a><a href="#archive">档案</a><a href="#memory">回忆</a></nav></header>
 <main>
-
 <div class="hero" id="home">
-  <div class="eyebrow">A DIGITAL ARCHIVE</div>
-  <h1>Echo Mark</h1>
-  <div class="subtitle">ZHANG ZE & MAO ER</div>
-  <div class="line"></div>
-  <div class="chinese">关于张泽与毛二的记忆档案</div>
-  <div class="date" id="today"></div>
+<div class="eyebrow">A DIGITAL ARCHIVE</div>
+<h1>ECHO&MARK</h1>
+<div class="subtitle">ZHANG ZE & MAO ER</div>
+<form class="search-box" id="searchForm"><input type="search" id="searchInput" placeholder="搜索档案、作品与记忆..." aria-label="搜索档案"><button type="submit" aria-label="搜索">⌕</button></form>
+<div class="search-results" id="searchResults" aria-live="polite"></div>
+<div class="chinese">关于张泽与毛二的记忆档案</div><div class="line"></div><div class="date">2022 - forever</div>
 </div>
-
-<section class="intro" id="about">
-  <div class="section-label">ABOUT THE ARCHIVE</div>
-  <h2 class="section-title">关于这座档案馆</h2>
-  <p>
-    有些瞬间值得被记录，有些故事值得被反复回望。
-    <br>
-    这里收藏有关张泽与毛二的作品、影像、文字与时间。
-    <br>
-    将散落的记忆整理成册，让每一个值得珍藏的瞬间
-    <br>
-    都有迹可循。
-  </p>
-</section>
-
+<section class="intro" id="about"><div class="section-label">ABOUT THE ARCHIVE</div><h2 class="section-title">关于这座档案馆</h2><p>戏剧予我们千百次相爱。<br>这里收藏有关泽猫的排期、影像、repo等等……<br>将散落的记忆整理成册，让幸福的瞬间有迹可循。</p><div class="final-words">爱是印记（mark），<br>爱是回音（echo）。</div></section>
 <div class="divider"></div>
-
-<section id="archive">
-  <div class="section-label">COLLECTIONS</div>
-  <h2 class="section-title">档案目录</h2>
-
-  <div class="grid">
-
-    <a class="card" href="#timeline">
-      <div class="number">01 / TIMELINE</div>
-      <h3>时间轴</h3>
-      <p>记录重要的时间与事件 →</p>
-    </a>
-
-    <a class="card" href="#works">
-      <div class="number">02 / WORKS</div>
-      <h3>作品档案</h3>
-      <p>舞台、角色与共同作品 →</p>
-    </a>
-
-    <a class="card" href="#gallery">
-      <div class="number">03 / GALLERY</div>
-      <h3>影像收藏</h3>
-      <p>照片、视频与珍贵影像 →</p>
-    </a>
-
-    <a class="card" href="#moments">
-      <div class="number">04 / MOMENTS</div>
-      <h3>特别时刻</h3>
-      <p>那些值得反复回看的瞬间 →</p>
-    </a>
-
-    <a class="card" href="#writing">
-      <div class="number">05 / WRITINGS</div>
-      <h3>文字收藏</h3>
-      <p>记录、repo与文字创作 →</p>
-    </a>
-
-    <a class="card" href="#about">
-      <div class="number">06 / INDEX</div>
-      <h3>档案索引</h3>
-      <p>探索这座收藏馆 →</p>
-    </a>
-
-  </div>
-</section>
-
-<div class="memory" id="memory">
-  <div class="section-label">A RANDOM MEMORY</div>
-  <h2 class="section-title">随机漫游</h2>
-  <p id="memoryText">每一段记忆，都有再次被发现的可能。</p>
-  <button id="randomBtn">开启一次漫游</button>
-</div>
-
-<div id="timeline" class="divider"></div>
-<div id="works"></div>
-<div id="gallery"></div>
-<div id="moments"></div>
-<div id="writing"></div>
-
+<section id="archive"><div class="section-label">COLLECTIONS</div><h2 class="section-title">档案目录</h2><div class="grid">
+<a class="card" href="#timeline" data-search="时间轴 演出排期 重要节点记录 日期 日历"><div class="number">01 / TIMELINE</div><h3>时间轴</h3><p>演出排期、重要节点记录 →</p></a>
+<a class="card" href="#photos" data-search="演出剧照 舞台照片 演出现场 影像"><div class="number">02 / STAGE PHOTOS</div><h3>演出剧照</h3><p>演出现场的影像记录 →</p></a>
+<a class="card" href="#materials" data-search="官方物料 剧组 演员 官方照片 花絮 切片 视频"><div class="number">03 / OFFICIAL MATERIALS</div><h3>官方物料</h3><p>剧组及演员发布的照片、视频与花絮 →</p></a>
+<a class="card" href="#sd" data-search="返场与SD 返场记录 SD记录 舞台 互动"><div class="number">04 / ENCORE & SD</div><h3>返场与SD</h3><p>返场记录、SD记录 →</p></a>
+<a class="card" href="#repo" data-search="Repo 观演记录 感想 文字"><div class="number">05 / REVIEWS</div><h3>Repo</h3><p>观演记录与文字分享 →</p></a>
+<a class="card" href="#creations" data-search="同人文 视频剪辑 其他创作 同人 文字 创作"><div class="number">06 / FAN CREATIONS</div><h3>同人与剪辑</h3><p>同人文、视频剪辑及其他创作 →</p></a>
+</div></section>
+<div class="memory" id="memory"><div class="section-label">A RANDOM MEMORY</div><h2 class="section-title">随机漫游</h2><p id="memoryText">每一段记忆，都有再次被发现的可能。</p><button id="randomBtn">开启一次漫游</button></div>
+<div id="timeline"></div><div id="photos"></div><div id="materials"></div><div id="sd"></div><div id="repo"></div><div id="creations"></div>
 </main>
-
-<footer>
-  ECHO MARK · ZHANG ZE & MAO ER
-  <br><br>
-  EVERY MOMENT LEAVES AN ECHO.
-  <br><br>
-  A FAN-MADE DIGITAL ARCHIVE
-</footer>
-
+<footer>ECHO&MARK · ZHANG ZE & MAO ER<br><br>EVERY MOMENT LEAVES AN ECHO.<br><br>FROM THE AUDIENCE OF ZHANG ZE & MAO ER</footer>
 <script>
-const today = new Date();
-
-document.getElementById("today").textContent =
-  today.getFullYear() + " / " +
-  String(today.getMonth()+1).padStart(2,"0") + " / " +
-  String(today.getDate()).padStart(2,"0");
-
-const places = [
-  "时间会收藏那些值得记住的瞬间。",
-  "故事尚未结束，档案仍在继续。",
-  "让散落的记忆，在这里重新相遇。",
-  "有些瞬间，值得被反复打开。",
-  "每一次回望，都是一次新的发现。"
-];
-
-document.getElementById("randomBtn").addEventListener("click", function() {
-  const index = Math.floor(Math.random() * places.length);
-  document.getElementById("memoryText").textContent = places[index];
-});
+const places=["时间会收藏那些值得记住的瞬间。","故事尚未结束，档案仍在继续。","让散落的记忆，在这里重新相遇。","有些瞬间，值得被反复打开。","每一次回望，都是一次新的发现。"];
+document.getElementById("randomBtn").addEventListener("click",function(){const index=Math.floor(Math.random()*places.length);document.getElementById("memoryText").textContent=places[index];});
+const searchForm=document.getElementById("searchForm"),searchInput=document.getElementById("searchInput"),searchResults=document.getElementById("searchResults");
+searchForm.addEventListener("submit",function(event){event.preventDefault();const keyword=searchInput.value.trim().toLowerCase();searchResults.innerHTML="";if(!keyword){searchResults.innerHTML="<p>请输入想要查找的内容。</p>";return;}const cards=Array.from(document.querySelectorAll(".card"));const matches=cards.filter(card=>(card.innerText+" "+card.dataset.search).toLowerCase().includes(keyword));if(matches.length===0){searchResults.innerHTML="<p>暂未找到相关档案，请尝试其他关键词。</p>";return;}matches.forEach(card=>{const link=document.createElement("a");link.href=card.getAttribute("href");link.textContent=card.querySelector("h3").textContent+" — "+card.querySelector("p").textContent;link.addEventListener("click",function(){searchResults.innerHTML="";searchInput.value="";});searchResults.appendChild(link);});});
 </script>
-
 </body>
 </html>
